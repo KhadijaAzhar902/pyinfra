@@ -171,9 +171,11 @@ class MysqlUsers(MysqlFactBase):
         return users
 
 
+# Backtick quoted identifier, a backtick inside the name is doubled
+MYSQL_IDENTIFIER_REGEX = r"`(?:[^`]|``)+`"
 MYSQL_GRANT_REGEX = (
-    r"^GRANT ([A-Z,\s]+) ON ((?:\*|`[a-z_\\]+`)\.(?:\*|`[a-z_]+`)) "
-    r"TO `[A-Z0-9a-z_\-]+`@`(?:%|[A-Z0-9a-z_\.\-]+)`(.*)"
+    rf"^GRANT ([A-Z,\s]+) ON ((?:\*|{MYSQL_IDENTIFIER_REGEX})\.(?:\*|{MYSQL_IDENTIFIER_REGEX})) "
+    rf"TO {MYSQL_IDENTIFIER_REGEX}@{MYSQL_IDENTIFIER_REGEX}(.*)"
 )
 
 

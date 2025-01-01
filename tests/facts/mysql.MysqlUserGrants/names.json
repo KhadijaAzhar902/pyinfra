@@ -1,0 +1,26 @@
+{
+    "arg": [
+        "web.user",
+        "10.0.0.0/255.255.255.0"
+    ],
+    "command": "mysql -Be 'SHOW GRANTS FOR \"web.user\"@\"10.0.0.0/255.255.255.0\"' || true",
+    "requires_command": "mysql",
+    "output": [
+        "GRANT USAGE ON *.* TO `web.user`@`10.0.0.0/255.255.255.0`",
+        "GRANT SELECT, INSERT ON `app1`.* TO `web.user`@`10.0.0.0/255.255.255.0`",
+        "GRANT SELECT ON `My-App`.`Table2` TO `web.user`@`10.0.0.0/255.255.255.0` WITH GRANT OPTION"
+    ],
+    "fact": {
+        "*.*": [
+            "USAGE"
+        ],
+        "`app1`.*": [
+            "INSERT",
+            "SELECT"
+        ],
+        "`My-App`.`Table2`": [
+            "GRANT OPTION",
+            "SELECT"
+        ]
+    }
+}
