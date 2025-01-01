@@ -1,0 +1,16 @@
+{
+    "command": "xbps-query -l",
+    "requires_command": "xbps-query",
+    "output": [
+        "ii ca-certificates-20230311+3.95_1                 Common CA certificates for SSL/TLS",
+        "ii libstdc++-13.2.0_2                              GNU Standard C++ Library"
+    ],
+    "fact": {
+        "ca-certificates": [
+            "20230311+3.95_1"
+        ],
+        "libstdc++": [
+            "13.2.0_2"
+        ]
+    }
+}
